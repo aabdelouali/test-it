@@ -41,12 +41,12 @@ public class TaskServiceTest {
     public void itshouldReturnAllTaskInTheDatabase() {
 
         // Etand donné que
-        User user = new User("rhabby");
+        User user = new User("Amine");
         Task task = new Task("faire à manger", "préparer du poulet à midi", user);
 
         // on insere les données dans la base de données
         this.userRepository.save(user);
-        User assignedUser = this.userRepository.findByUsername("rhabby");
+        User assignedUser = this.userRepository.findByUsername("Amine");
         Long requesterId = assignedUser.getId();
         Long assignedUserId = assignedUser.getId();
 
@@ -60,6 +60,5 @@ public class TaskServiceTest {
         // On certifie que la liste retournée possède bien la task précédemment enregistré
         Assertions.assertThat(taskList.get(0).getTitle()).isEqualTo(task.getTitle());
     }
-
-
+    
 }
