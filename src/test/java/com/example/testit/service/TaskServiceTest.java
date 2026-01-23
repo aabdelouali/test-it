@@ -60,5 +60,43 @@ public class TaskServiceTest {
         // On certifie que la liste retournée possède bien la task précédemment enregistré
         Assertions.assertThat(taskList.get(0).getTitle()).isEqualTo(task.getTitle());
     }
-    
+    @Test
+    public void itShouldStartTask() {
+
+        // GIVEN
+        User user = new User("Amine");
+        userRepository.save(user);
+
+        User savedUser = userRepository.findByUsername("Amine");
+        Long userId = savedUser.getId();
+
+        Task task = new Task(
+                "faire à manger",
+                "préparer du poulet à midi",
+                savedUser
+        );
+
+        taskService.createTask(
+                task.getTitle(),
+                task.getDescription(),
+                userId,
+                userId
+        );
+
+        // WHEN
+        List<Task> tasks = taskRepository.findAll();
+        Task taskToStart = tasks.get(0);
+
+        Task startedTask = taskService.startTask(
+                taskToStart.getId(),
+                userId
+        );
+
+        // THEN
+        Assertions.assertThat(startedTask).isNotNull();
+        Assertions.assertThat(startedTask.getTitle())
+                .isEqualTo("faire à manger");
+    }
+
+
 }
