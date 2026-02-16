@@ -1,6 +1,5 @@
 package com.example.testit;
 
-import com.example.testit.adapter.user.CurrentUserServiceFake;
 import com.example.testit.model.Status;
 import com.example.testit.model.Task;
 import com.example.testit.model.User;
@@ -11,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
+@WithMockUser(username = "amine", roles = "USER")
 class TaskControllerTest {
 
     @Autowired
@@ -28,19 +29,20 @@ class TaskControllerTest {
     @Autowired
     private UserRepository userRepository;
 
-    @Autowired
-    private CurrentUserServiceFake currentUserServiceFake;
-
     private Long userId;
 
     @BeforeEach
     void setUp() {
-        // Créer un utilisateur de test en DB
-        User user = new User("testuser");
-        userRepository.save(user);
+        User user = userRepository.findByUsername("amine");
+        if (user == null) {
+            user = userRepository.save(new User("amine", "{noop}password", "USER"));
+        }
         userId = user.getId();
-        // Set current user for auth
-        currentUserServiceFake.setCurrent(userId);
+
+        User manager = userRepository.findByUsername("manager");
+        if (manager == null) {
+            userRepository.save(new User("manager", "{noop}password", "MANAGER"));
+        }
     }
 
     @Test
@@ -51,6 +53,7 @@ class TaskControllerTest {
     }
 
     @Test
+    @WithMockUser(username = "manager", roles = "MANAGER")
     void createTask_shouldCreateTask() throws Exception {
         String taskJson = """
             {

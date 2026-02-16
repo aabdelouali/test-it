@@ -7,4 +7,5 @@
 
     <include file="db/changelog/001-create-users-table.xml"/>
     <include file="db/changelog/002-create-task-table.xml"/>
+    <include file="db/changelog/003-add-password-and-role-to-users-table.xml"/>
 </databaseChangeLog>

@@ -71,18 +71,18 @@ class UserRepositoryTest {
 
     @Test
     void save_shouldPersistUserWithManager() {
-        User manager = userRepository.save(new User("manager"));
+        User manager = userRepository.save(new User("manager_repo"));
 
         User subordinate = new User("sub");
         subordinate.setManager(manager);
         User saved = userRepository.save(subordinate);
 
         assertThat(saved.getId()).isNotNull();
-        assertThat(saved.getManager().getUsername()).isEqualTo("manager");
+        assertThat(saved.getManager().getUsername()).isEqualTo("manager_repo");
     }
     @Test
     void save_shouldPersistUserWithoutManager() {
-        User manager = userRepository.save(new User("manager"));
+        User manager = userRepository.save(new User("manager_repo"));
 
 
         assertThat(manager.getId()).isNotNull();

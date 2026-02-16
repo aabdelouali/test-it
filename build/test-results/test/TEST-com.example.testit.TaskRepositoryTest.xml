@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.testit.TaskRepositoryTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-02-16T09:50:11.088Z" hostname="MacBook-Air-de-Amine.local" time="0.064">
+  <properties/>
+  <testcase name="save_shouldPersistTask()" classname="com.example.testit.TaskRepositoryTest" time="0.027"/>
+  <testcase name="findByAssignedUserId_shouldReturnUserTasks()" classname="com.example.testit.TaskRepositoryTest" time="0.009"/>
+  <testcase name="findByUserAndStatus_shouldReturnMatchingTasks()" classname="com.example.testit.TaskRepositoryTest" time="0.01"/>
+  <testcase name="findByUserAndStatus_shouldReturnEmpty_whenNoMatch()" classname="com.example.testit.TaskRepositoryTest" time="0.004"/>
+  <testcase name="findById_shouldReturnTask_whenExists()" classname="com.example.testit.TaskRepositoryTest" time="0.006"/>
+  <testcase name="findAll_shouldReturnAllTasks()" classname="com.example.testit.TaskRepositoryTest" time="0.004"/>
+  <system-out><![CDATA[2026-02-16T10:50:10.875+01:00  INFO 37355 --- [    Test worker] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.example.testit.TaskRepositoryTest]: TaskRepositoryTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-02-16T10:50:10.880+01:00  INFO 37355 --- [    Test worker] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.example.testit.TestItApplication for test class com.example.testit.TaskRepositoryTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-02-16T10:50:10.890+01:00  INFO 37355 --- [    Test worker] com.example.testit.TaskRepositoryTest    : Starting TaskRepositoryTest using Java 21.0.1 with PID 37355 (started by amine in /Users/amine/Desktop/test/test-it)
+2026-02-16T10:50:10.890+01:00  INFO 37355 --- [    Test worker] com.example.testit.TaskRepositoryTest    : No active profile set, falling back to 1 default profile: "default"
+2026-02-16T10:50:10.918+01:00  INFO 37355 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-16T10:50:10.921+01:00  INFO 37355 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 3 ms. Found 2 JPA repository interfaces.
+2026-02-16T10:50:10.927+01:00  INFO 37355 --- [    Test worker] beddedDataSourceBeanFactoryPostProcessor : Replacing 'dataSource' DataSource bean with embedded version
+2026-02-16T10:50:10.938+01:00  INFO 37355 --- [    Test worker] o.s.j.d.e.EmbeddedDatabaseFactory        : Starting embedded database: url='jdbc:h2:mem:fce59305-74e5-408c-a79b-aac41ff847da;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=false', username='sa'
+2026-02-16T10:50:10.940+01:00  INFO 37355 --- [    Test worker] liquibase.database                       : Set default schema name to PUBLIC
+2026-02-16T10:50:10.987+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Creating database history table with name: PUBLIC.DATABASECHANGELOG
+2026-02-16T10:50:10.988+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Reading from PUBLIC.DATABASECHANGELOG
+2026-02-16T10:50:10.998+01:00  INFO 37355 --- [    Test worker] liquibase.lockservice                    : Successfully acquired change log lock
+2026-02-16T10:50:10.999+01:00  INFO 37355 --- [    Test worker] liquibase.command                        : Using deploymentId: 1235410998
+2026-02-16T10:50:10.999+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Reading from PUBLIC.DATABASECHANGELOG
+Running Changeset: db/changelog/001-create-users-table.xml::001::testit
+2026-02-16T10:50:11.004+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Table users created
+2026-02-16T10:50:11.004+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : ChangeSet db/changelog/001-create-users-table.xml::001::testit ran successfully in 1ms
+Running Changeset: db/changelog/002-create-task-table.xml::002::testit
+2026-02-16T10:50:11.015+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Table task created
+2026-02-16T10:50:11.015+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Sequence task_seq created
+2026-02-16T10:50:11.016+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : ChangeSet db/changelog/002-create-task-table.xml::002::testit ran successfully in 8ms
+Running Changeset: db/changelog/003-add-password-and-role-to-users-table.xml::003::testit
+2026-02-16T10:50:11.025+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : Columns password(varchar(255)),role(varchar(50)) added to users
+2026-02-16T10:50:11.025+01:00  INFO 37355 --- [    Test worker] liquibase.changelog                      : ChangeSet db/changelog/003-add-password-and-role-to-users-table.xml::003::testit ran successfully in 7ms
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : UPDATE SUMMARY
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : Run:                          3
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : Previously run:               0
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : Filtered out:                 0
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : -------------------------------
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : Total change sets:            3
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.util                           : Update summary generated
+2026-02-16T10:50:11.026+01:00  INFO 37355 --- [    Test worker] liquibase.command                        : Update command completed successfully.
+Liquibase: Update has been successful. Rows affected: 3
+2026-02-16T10:50:11.027+01:00  INFO 37355 --- [    Test worker] liquibase.lockservice                    : Successfully released change log lock
+2026-02-16T10:50:11.027+01:00  INFO 37355 --- [    Test worker] liquibase.command                        : Command execution complete
+2026-02-16T10:50:11.035+01:00  INFO 37355 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-16T10:50:11.036+01:00  INFO 37355 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-16T10:50:11.037+01:00  INFO 37355 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-16T10:50:11.037+01:00  WARN 37355 --- [    Test worker] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-16T10:50:11.055+01:00  INFO 37355 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-16T10:50:11.057+01:00  INFO 37355 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-16T10:50:11.087+01:00  INFO 37355 --- [    Test worker] com.example.testit.TaskRepositoryTest    : Started TaskRepositoryTest in 0.205 seconds (process running for 3.3)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: select t1_0.id,t1_0.assigned_user_id,t1_0.description,t1_0.requester_id,t1_0.status,t1_0.title from task t1_0 where t1_0.assigned_user_id=?
+Hibernate: select t1_0.id,t1_0.assigned_user_id,t1_0.description,t1_0.requester_id,t1_0.status,t1_0.title from task t1_0 where t1_0.assigned_user_id=?
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: update task set assigned_user_id=?,description=?,requester_id=?,status=?,title=? where id=?
+Hibernate: select t1_0.id,t1_0.assigned_user_id,t1_0.description,t1_0.requester_id,t1_0.status,t1_0.title from task t1_0 where t1_0.assigned_user_id=? and t1_0.status=?
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: select t1_0.id,t1_0.assigned_user_id,t1_0.description,t1_0.requester_id,t1_0.status,t1_0.title from task t1_0 where t1_0.assigned_user_id=? and t1_0.status=?
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into users (manager_id,password,role,username,id) values (?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: insert into task (assigned_user_id,description,requester_id,status,title,id) values (?,?,?,?,?,default)
+Hibernate: select t1_0.id,t1_0.assigned_user_id,t1_0.description,t1_0.requester_id,t1_0.status,t1_0.title from task t1_0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

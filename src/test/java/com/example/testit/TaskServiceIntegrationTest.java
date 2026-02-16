@@ -101,7 +101,7 @@ class TaskServiceIntegrationTest {
     @Test
     void finishTask_shouldSendMailToManager_whenManagerExists() {
         // Set manager pour user1
-        User manager = userRepository.save(new User("manager"));
+        User manager = userRepository.save(new User("manager_it"));
         user1.setManager(manager);
         userRepository.save(user1);
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.testit.TaskServiceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-02-16T09:50:11.484Z" hostname="MacBook-Air-de-Amine.local" time="0.226">
+  <properties/>
+  <testcase name="startTask_shouldThrow_whenTaskNotOuvert()" classname="com.example.testit.TaskServiceTest" time="0.206"/>
+  <testcase name="startTask_shouldStartTask_whenValid()" classname="com.example.testit.TaskServiceTest" time="0.004"/>
+  <testcase name="createTask_shouldCreateTask()" classname="com.example.testit.TaskServiceTest" time="0.003"/>
+  <testcase name="startTask_shouldThrow_whenUserHasOngoingTask()" classname="com.example.testit.TaskServiceTest" time="0.003"/>
+  <testcase name="finishTask_shouldThrow_whenTaskNotEnCours()" classname="com.example.testit.TaskServiceTest" time="0.002"/>
+  <testcase name="finishTask_shouldFinishTask_whenValid()" classname="com.example.testit.TaskServiceTest" time="0.002"/>
+  <testcase name="startTask_shouldThrow_whenTaskNotAssigned()" classname="com.example.testit.TaskServiceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
